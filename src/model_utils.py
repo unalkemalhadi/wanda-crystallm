@@ -21,7 +21,23 @@ import torch.nn.functional as F
 WANDA_ROOT = Path(__file__).resolve().parent.parent
 MECHINTERP_ROOT = WANDA_ROOT.parent
 EXISTING_PRUNING_ROOT = MECHINTERP_ROOT / "crystallm_pruning"
-CRYSTALLM_PKG_DIR = EXISTING_PRUNING_ROOT / "CrystaLLM" / "crystallm"
+LOCAL_CRYSTALLM_ROOT = MECHINTERP_ROOT / "CrystaLLM"
+
+
+def _resolve_first_existing(candidates: Sequence[Path], fallback: Path) -> Path:
+    for p in candidates:
+        if p.exists():
+            return p
+    return fallback
+
+
+CRYSTALLM_PKG_DIR = _resolve_first_existing(
+    [
+        EXISTING_PRUNING_ROOT / "CrystaLLM" / "crystallm",
+        LOCAL_CRYSTALLM_ROOT / "crystallm",
+    ],
+    EXISTING_PRUNING_ROOT / "CrystaLLM" / "crystallm",
+)
 
 
 def _load_crystallm_core():
@@ -61,16 +77,18 @@ GPT, GPTConfig, CIFTokenizer = _load_crystallm_core()
 
 
 def resolve_checkpoint_path(model_size: str) -> Path:
-    """Resolve checkpoint path for 'small' or 'large' (read-only reuse of existing small)."""
+    """Resolve checkpoint path for 'small' or 'large' (read-only reuse of existing small/large)."""
     if model_size == "small":
         candidates = [
             WANDA_ROOT / "data" / "crystallm_v1_small" / "ckpt.pt",
             EXISTING_PRUNING_ROOT / "data" / "crystallm_v1_small" / "ckpt.pt",
+            LOCAL_CRYSTALLM_ROOT / "crystallm_v1_small" / "ckpt.pt",
         ]
     elif model_size == "large":
         candidates = [
             WANDA_ROOT / "data" / "crystallm_v1_large" / "ckpt.pt",
             EXISTING_PRUNING_ROOT / "data" / "crystallm_v1_large" / "ckpt.pt",
+            LOCAL_CRYSTALLM_ROOT / "crystallm_v1_large" / "ckpt.pt",
         ]
     else:
         raise ValueError(f"Unknown model_size: {model_size} (expected 'small' or 'large')")
@@ -83,11 +101,22 @@ def resolve_checkpoint_path(model_size: str) -> Path:
 
 def resolve_data_paths() -> Dict[str, Path]:
     """Return canonical paths to train, val, test CIF archives and challenge set."""
+    test_candidates = [
+        EXISTING_PRUNING_ROOT / "data" / "cifs_v1_test.tar.gz",
+        WANDA_ROOT / "data" / "cifs_v1_test.tar.gz",
+        LOCAL_CRYSTALLM_ROOT / "eval_dropout_ablation" / "data" / "cifs_v1_test.tar.gz",
+        LOCAL_CRYSTALLM_ROOT / "eval_dropout_ablation" / "data" / "cifs_v1_test.pkl.gz",
+    ]
+    challenge_candidates = [
+        EXISTING_PRUNING_ROOT / "data" / "challenge_set_v1",
+        WANDA_ROOT / "data" / "challenge_set_v1",
+        LOCAL_CRYSTALLM_ROOT / "eval_dropout_ablation" / "data" / "challenge_set_v1",
+    ]
     return {
         "train_tar": WANDA_ROOT / "data" / "cifs_v1_train.tar.gz",
         "val_tar": WANDA_ROOT / "data" / "cifs_v1_val.tar.gz",
-        "test_tar": EXISTING_PRUNING_ROOT / "data" / "cifs_v1_test.tar.gz",
-        "challenge_dir": EXISTING_PRUNING_ROOT / "data" / "challenge_set_v1",
+        "test_tar": _resolve_first_existing(test_candidates, test_candidates[0]),
+        "challenge_dir": _resolve_first_existing(challenge_candidates, challenge_candidates[0]),
     }
 
 

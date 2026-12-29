@@ -95,16 +95,20 @@ def plot_summary_dashboard(
 
     # Panel 3: CSP Match Rate %
     ax = axes[1, 0]
+    max_match_y = 20.0
     for mkey, recs in results_by_model.items():
         if not recs:
             continue
         unstruct, nm = _split_unstructured_and_nm(recs)
         xs = [100 * r["target_sparsity"] for r in unstruct if r.get("test_csp") and r["test_csp"].get("csp_match_rate") is not None]
         ys = [r["test_csp"]["csp_match_rate"] for r in unstruct if r.get("test_csp") and r["test_csp"].get("csp_match_rate") is not None]
+        if ys:
+            max_match_y = max(max_match_y, max(ys))
         ax.plot(xs, ys, "-o", color=colors[mkey], label=f"{labels[mkey]} (Unstruct)", linewidth=2.2, markersize=6)
         for r in nm:
             if not r.get("test_csp") or r["test_csp"].get("csp_match_rate") is None:
                 continue
+            max_match_y = max(max_match_y, float(r["test_csp"]["csp_match_rate"]))
             marker = "s" if r["sparsity_type"] == "4:8" else "^"
             ax.scatter(
                 [50.0],
@@ -119,7 +123,7 @@ def plot_summary_dashboard(
     ax.set_title("3. Test Seti CSP Yapı Eşleşme Oranı — Match Rate % (↑ daha iyi)", fontweight="bold")
     ax.set_xlabel("Sparsity (%)")
     ax.set_ylabel("CSP Match Rate (%)")
-    ax.set_ylim(-3, 105)
+    ax.set_ylim(-1.5, min(105.0, max(25.0, max_match_y * 1.45)))
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=8, ncol=2)
 

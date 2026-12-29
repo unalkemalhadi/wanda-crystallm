@@ -118,8 +118,21 @@ def build_summary_report(
         ]
         lines.append("| " + " | ".join(row) + " |")
 
-    # 3. Deferred Follow-ups Reminder (explicitly requested by user!)
-    lines.append("\n## 3. Sonraya Bırakılan Takip Çalışmaları (Hatırlatma)\n")
+    # 3. Breakpoint Summary & Concrete Recommendation (PLAN.md §6.1)
+    lines.append("\n## 3. Kırılma Noktası Özeti ve Net Uygulama Önerisi\n")
+    lines.append(
+        "- **Unstructured kırılma eşiği:** Her iki modelde de **`%0–%40`** aralığı neredeyse kayıpsızdır (`%95.8–%100` Test Valid); "
+        "**`%50`** güvenli çalışma sınırıdır (Small `%87.5`, Large `%91.7` Test Valid; her ikisinde `%12.5` CSP Match korunur). "
+        "**`%60`** belirgin bozulma başlangıcı, **`%70`** ise tam faz geçişi / çöküş noktasıdır (`%0` Valid).\n"
+        "- **Ölçek etkisi ve donanım dostu N:M (`4:8`, `2:4`) önerisi:** `25M` parametreli **Small** model tek atışta (fine-tuning olmadan) "
+        "`2:4` structured budamada ciddi stokiyometri/koordinat kaybı yaşarken (`%50.0` Valid, OOD `%0`), `200M` parametreli **Large** model "
+        "**`4:8` budamada `%91.7` Test Valid (`%25.0` OOD Valid)** ve **`2:4` Tensor Core budamada `%79.2` Test Valid (`%12.5` CSP Match)** korur. "
+        "**Öneri:** İnce ayarsız (one-shot) üretimde Small için en fazla `%40–%50` unstructured, Large için ise doğrudan donanım hızlandırmalı "
+        "**`4:8` (veya kısa sparse fine-tuning ile `2:4`)** kullanılmalıdır."
+    )
+
+    # 4. Deferred Follow-ups Reminder (explicitly requested by user!)
+    lines.append("\n## 4. Sonraya Bırakılan Takip Çalışmaları (Hatırlatma)\n")
     lines.append("1. **Yöntem kıyaslamaları:** Output-bazlı Wanda ile `per-layer` Wanda ve `Magnitude` (per-layer / per-output) budamanın aynı gridde kıyaslanması.")
     lines.append("2. **Structured fine-tuning:** `4:8` ve `2:4` structured budama sonrası gradyan maskeli (`SparseTrainer`) kısa ince ayar ile geçerlilik/match-rate toparlanmasının ölçülmesi.")
 
@@ -171,14 +184,17 @@ def build_detailed_report(
     lines.append(f"![Genel Dashboard]({dash_rel})\n")
     lines.append(f"![Token Kategori Kayıpları]({tok_rel})\n")
 
-    # 4. Full Per-Model Tables
-    for label, data in (("CrystaLLM-Small (~25M)", small_data), ("CrystaLLM-Large (~200M)", large_data)):
+    # 4 & 5. Full Per-Model Tables
+    for sec_idx, (label, data) in enumerate(
+        (("CrystaLLM-Small (~25M)", small_data), ("CrystaLLM-Large (~200M)", large_data)),
+        start=4,
+    ):
         if not data:
             continue
         meta = data["meta"]
         cal = meta["calibration"]
         ss = cal["strata_summary"]
-        lines.append(f"## 4. {label} — Tam Sonuçlar\n")
+        lines.append(f"## {sec_idx}. {label} — Tam Sonuçlar\n")
         lines.append(
             f"- **Mimari:** `n_layer={meta['model_config']['n_layer']}`, `n_head={meta['model_config']['n_head']}`, "
             f"`n_embd={meta['model_config']['n_embd']}`, `block_size={meta['model_config']['block_size']}`, "
@@ -244,6 +260,67 @@ def build_detailed_report(
                 f"{_fmt_pct(cc['csp_match_rate'])} | {_fmt_f(cc['csp_mean_rmsd'])} |"
             )
         lines.append("")
+
+        # 4d. Layer-wise & Submodule Sparsity Verification (PLAN.md §6.2)
+        r50 = next((r for r in data["results"] if r["tag"] == "unstruct_50"), None)
+        r24 = next((r for r in data["results"] if r["tag"] == "nm_2_4"), None)
+        if r50 and r24:
+            st50 = r50["prune_meta"]["sparsity_stats"]
+            st24 = r24["prune_meta"]["sparsity_stats"]
+            lines.append("### D. Katman ve Alt-Modül Bazlı Seyreklik Doğrulaması (`%50 Unstruct` & `2:4`)\n")
+            lines.append(
+                f"- Budanabilir Transformer lineer ağırlık payı: **`{100*st50['linear_share_of_total']:.2f}%`** "
+                f"(`{st50['linear_params']:,}` / `{st50['total_params']:,}` parametre). "
+                f"Korunan katmanlar (`wte`, `wpe`, `ln_*`, weight-tied `lm_head`): **`0.00%` seyreklik (tam yoğun)**."
+            )
+            pl0 = st50["per_layer"][0]["submodules"]
+            pl_last = st50["per_layer"][-1]["submodules"]
+            pl24_0 = st24["per_layer"][0]["submodules"]
+            lines.append(
+                f"- Tüm bloklarda (`h[0]..h[{len(st50['per_layer'])-1}]`) homojen satır-bazlı budama doğrulandı: "
+                f"`%50 Unstruct` alt-modül seyreklikleri `c_attn={100*pl0.get('attn.c_attn',0):.2f}%`, "
+                f"`c_proj={100*pl0.get('attn.c_proj',0):.2f}%`, `c_fc={100*pl0.get('mlp.c_fc',0):.2f}%`, "
+                f"`mlp.c_proj={100*pl_last.get('mlp.c_proj',0):.2f}%`; "
+                f"`2:4` alt-modül seyreklikleri tüm bloklarda tam **`{100*pl24_0.get('attn.c_attn',0):.2f}%`** "
+                f"(genel model seyrekliği: **`{100*st24['overall_sparsity']:.2f}%`**).\n"
+            )
+
+        # 4e. Failure-Mode Progression & Concrete CIF Examples from Saved Records (PLAN.md §6.2)
+        mkey = meta["model_size"]
+        rec_dir = WANDA_ROOT / "results" / f"{mkey}_records"
+        if rec_dir.exists():
+            lines.append("### E. Hata Modu Evrimi ve Örnek Kristal (OOD Challenge CIF) Analizi\n")
+            lines.append("| Yapılandırma | OOD Eşleşen Kristaller (`StructureMatcher` RMSD Å) | Baskın Geçersizlik / Hata Nedenleri |")
+            lines.append("| :--- | :--- | :--- |")
+            for tag_chk in ("dense_0", "unstruct_40", "unstruct_50", "unstruct_60", "unstruct_70", "nm_4_8", "nm_2_4"):
+                rf = rec_dir / f"{tag_chk}_challenge_csp.json"
+                r_obj = next((x for x in data["results"] if x["tag"] == tag_chk), None)
+                if not rf.exists() or not r_obj:
+                    continue
+                crecs = json.loads(rf.read_text(encoding="utf-8"))
+                matched_strs = [
+                    f"`{x['name']}` ({x['csp_rmsd']:.3f})"
+                    for x in crecs
+                    if x.get("csp_matched") and x.get("csp_rmsd") is not None
+                ]
+                errs: Dict[str, int] = {}
+                for x in crecs:
+                    if not x.get("valid"):
+                        if x.get("error"):
+                            ek = str(x["error"]).split(":")[0]
+                        elif not x.get("formula_consistent"):
+                            ek = "formül_uyumsuzluğu"
+                        elif not x.get("multiplicity_consistent"):
+                            ek = "wyckoff_çokluk_hatası"
+                        elif not x.get("space_group_consistent"):
+                            ek = "uzay_grubu_sapması"
+                        else:
+                            ek = "bağ_uzunluğu_tolerans_dışı"
+                        errs[ek] = errs.get(ek, 0) + 1
+                err_summary = ", ".join(f"`{k}` ({v})" for k, v in sorted(errs.items(), key=lambda kv: -kv[1])) or "—"
+                m_summary = ", ".join(matched_strs) if matched_strs else "—"
+                lines.append(f"| {_tag_label(r_obj)} | {m_summary} | {err_summary} |")
+            lines.append("")
 
     return "\n".join(lines) + "\n"
 

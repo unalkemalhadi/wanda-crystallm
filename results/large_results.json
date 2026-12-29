@@ -1,0 +1,2822 @@
+{
+  "meta": {
+    "model_size": "large",
+    "checkpoint": "/Users/kemal/Desktop/bitirme_projesi/CrystaLLM/crystallm_v1_large/ckpt.pt",
+    "model_config": {
+      "n_layer": 16,
+      "n_head": 16,
+      "n_embd": 1024,
+      "block_size": 2048,
+      "vocab_size": 371,
+      "bias": false,
+      "total_params": 203837440,
+      "non_emb_params": 201740288
+    },
+    "calibration": {
+      "source": "cifs_v1_train.tar.gz (zero test leakage)",
+      "sampling": "stratified (n_elements x crystal_system x token_length)",
+      "seed": 0,
+      "meta": {
+        "mode": "packed",
+        "n_cifs": 256,
+        "total_tokens": 88544,
+        "reused_cache": true
+      },
+      "strata_summary": {
+        "n_cifs": 256,
+        "total_tokens": 88544,
+        "mean_tokens": 345.875,
+        "min_tokens": 253,
+        "max_tokens": 2670,
+        "elem_bins": {
+          "2_binary": 30,
+          "3_ternary": 189,
+          "4+_quaternary": 37
+        },
+        "crystal_systems": {
+          "cubic": 77,
+          "hexagonal": 10,
+          "monoclinic": 35,
+          "orthorhombic": 60,
+          "tetragonal": 49,
+          "triclinic": 5,
+          "trigonal": 20
+        },
+        "len_bins": {
+          "long(>=450)": 11,
+          "medium(240-449)": 245
+        }
+      }
+    },
+    "eval_config": {
+      "n_ppl_cifs": 200,
+      "n_test_csp": 24,
+      "n_challenge_csp": 16,
+      "max_new_tokens": 650,
+      "temperature": 1.0,
+      "top_k": 10,
+      "gen_seed": 1337,
+      "batch_size": 8
+    }
+  },
+  "results": [
+    {
+      "tag": "dense_0",
+      "sparsity_type": "dense",
+      "target_sparsity": 0.0,
+      "prune_meta": {
+        "method": "dense",
+        "sparsity_type": "dense",
+        "target_sparsity": 0.0,
+        "actual_linear_sparsity": 0.0,
+        "overall_sparsity": 0.0,
+        "prune_time_s": 0.0,
+        "sparsity_stats": {
+          "linear_sparsity": 0.0,
+          "linear_zeros": 0,
+          "linear_params": 201326592,
+          "total_params": 203837440,
+          "non_emb_params": 201740288,
+          "overall_sparsity": 0.0,
+          "linear_share_of_total": 0.9876821058977193,
+          "per_layer": [
+            {
+              "layer": 0,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 1,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 2,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 3,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 4,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 5,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 6,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 7,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 8,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 9,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 10,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 11,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 12,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 13,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 14,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            },
+            {
+              "layer": 15,
+              "sparsity": 0.0,
+              "zeros": 0,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.0,
+                "attn.c_proj": 0.0,
+                "mlp.c_fc": 0.0,
+                "mlp.c_proj": 0.0
+              }
+            }
+          ]
+        }
+      },
+      "ppl": {
+        "loss": 0.12632728923350953,
+        "ppl": 1.1346534673822501,
+        "digit_loss": 0.1852334832381647,
+        "digit_ppl": 1.2034994042642477,
+        "atom_loss": 0.5358316167007814,
+        "atom_ppl": 1.7088687753158305,
+        "keyword_loss": 3.580534975558943e-08,
+        "keyword_ppl": 1.0000000358053505,
+        "sg_loss": 0.9913042616844178,
+        "sg_ppl": 2.6947468363783376,
+        "n_sequences": 200,
+        "n_tokens": 69452,
+        "n_digit_tokens": 34350
+      },
+      "test_csp": {
+        "n_prompts": 24,
+        "sensible_rate": 100.0,
+        "parseable_rate": 100.0,
+        "formula_consistent_rate": 100.0,
+        "multiplicity_consistent_rate": 100.0,
+        "space_group_consistent_rate": 100.0,
+        "bond_reasonable_rate": 95.83333333333333,
+        "valid_rate": 95.83333333333333,
+        "struct_valid_cdvae_rate": 100.0,
+        "avg_bond_score": 0.9880952380952381,
+        "csp_match_rate": 12.5,
+        "csp_mean_rmsd": 0.060386700296438674,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 4.496322441720619,
+        "median_vol_rel_err": 0.0015219256445534815,
+        "avg_new_tokens": 244.79166666666666,
+        "avg_sec_per_cif": 1.723309600666667,
+        "tokens_per_sec": 142.0474107333751,
+        "total_gen_time_s": 41.35943041600001
+      },
+      "challenge_csp": {
+        "n_prompts": 16,
+        "sensible_rate": 100.0,
+        "parseable_rate": 87.5,
+        "formula_consistent_rate": 81.25,
+        "multiplicity_consistent_rate": 87.5,
+        "space_group_consistent_rate": 87.5,
+        "bond_reasonable_rate": 43.75,
+        "valid_rate": 43.75,
+        "struct_valid_cdvae_rate": 81.25,
+        "avg_bond_score": 0.7570376810731334,
+        "csp_match_rate": 43.75,
+        "csp_mean_rmsd": 0.16051412229115597,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 0.33569114131967537,
+        "median_vol_rel_err": 0.009604768334310166,
+        "avg_new_tokens": 455.0,
+        "avg_sec_per_cif": 4.8477316875000005,
+        "tokens_per_sec": 93.85832990163814,
+        "total_gen_time_s": 77.56370700000001
+      },
+      "total_config_time_s": 154.293684875
+    },
+    {
+      "tag": "unstruct_10",
+      "sparsity_type": "unstructured",
+      "target_sparsity": 0.1,
+      "prune_meta": {
+        "method": "wanda_per_output",
+        "sparsity_type": "unstructured",
+        "target_sparsity": 0.1,
+        "prune_n": 0,
+        "prune_m": 0,
+        "actual_linear_sparsity": 0.09969075520833333,
+        "overall_sparsity": 0.09846277504270069,
+        "prune_time_s": 1.169679292000012,
+        "sparsity_stats": {
+          "linear_sparsity": 0.09969075520833333,
+          "linear_zeros": 20070400,
+          "linear_params": 201326592,
+          "total_params": 203837440,
+          "non_emb_params": 201740288,
+          "overall_sparsity": 0.09846277504270069,
+          "linear_share_of_total": 0.9876821058977193,
+          "per_layer": [
+            {
+              "layer": 0,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 1,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 2,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 3,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 4,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 5,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 6,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 7,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 8,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 9,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 10,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 11,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 12,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 13,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 14,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            },
+            {
+              "layer": 15,
+              "sparsity": 0.09969075520833333,
+              "zeros": 1254400,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.099609375,
+                "attn.c_proj": 0.099609375,
+                "mlp.c_fc": 0.099609375,
+                "mlp.c_proj": 0.099853515625
+              }
+            }
+          ]
+        }
+      },
+      "ppl": {
+        "loss": 0.12638103531464684,
+        "ppl": 1.1347144521984036,
+        "digit_loss": 0.18535323719096844,
+        "digit_ppl": 1.203643536705148,
+        "atom_loss": 0.5358480512655645,
+        "atom_ppl": 1.708896860061204,
+        "keyword_loss": 3.461325669767185e-08,
+        "keyword_ppl": 1.0000000346132574,
+        "sg_loss": 0.9887699714303017,
+        "sg_ppl": 2.6879262121049323,
+        "n_sequences": 200,
+        "n_tokens": 69452,
+        "n_digit_tokens": 34350
+      },
+      "test_csp": {
+        "n_prompts": 24,
+        "sensible_rate": 100.0,
+        "parseable_rate": 100.0,
+        "formula_consistent_rate": 100.0,
+        "multiplicity_consistent_rate": 100.0,
+        "space_group_consistent_rate": 100.0,
+        "bond_reasonable_rate": 95.83333333333333,
+        "valid_rate": 95.83333333333333,
+        "struct_valid_cdvae_rate": 100.0,
+        "avg_bond_score": 0.995,
+        "csp_match_rate": 12.5,
+        "csp_mean_rmsd": 0.06157003751567817,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 4.407203196634625,
+        "median_vol_rel_err": 0.001211891907735402,
+        "avg_new_tokens": 244.79166666666666,
+        "avg_sec_per_cif": 1.7225860503333337,
+        "tokens_per_sec": 142.10707593928186,
+        "total_gen_time_s": 41.34206520800001
+      },
+      "challenge_csp": {
+        "n_prompts": 16,
+        "sensible_rate": 100.0,
+        "parseable_rate": 87.5,
+        "formula_consistent_rate": 81.25,
+        "multiplicity_consistent_rate": 87.5,
+        "space_group_consistent_rate": 87.5,
+        "bond_reasonable_rate": 43.75,
+        "valid_rate": 43.75,
+        "struct_valid_cdvae_rate": 81.25,
+        "avg_bond_score": 0.715401300427627,
+        "csp_match_rate": 43.75,
+        "csp_mean_rmsd": 0.2007545650041053,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 0.4680910855772013,
+        "median_vol_rel_err": 0.008680238280052828,
+        "avg_new_tokens": 455.125,
+        "avg_sec_per_cif": 4.802031763000002,
+        "tokens_per_sec": 94.7775904996653,
+        "total_gen_time_s": 76.83250820800004
+      },
+      "total_config_time_s": 154.07742004099998
+    },
+    {
+      "tag": "unstruct_20",
+      "sparsity_type": "unstructured",
+      "target_sparsity": 0.2,
+      "prune_meta": {
+        "method": "wanda_per_output",
+        "sparsity_type": "unstructured",
+        "target_sparsity": 0.2,
+        "prune_n": 0,
+        "prune_m": 0,
+        "actual_linear_sparsity": 0.199462890625,
+        "overall_sparsity": 0.19700592786094645,
+        "prune_time_s": 1.1830465830000207,
+        "sparsity_stats": {
+          "linear_sparsity": 0.199462890625,
+          "linear_zeros": 40157184,
+          "linear_params": 201326592,
+          "total_params": 203837440,
+          "non_emb_params": 201740288,
+          "overall_sparsity": 0.19700592786094645,
+          "linear_share_of_total": 0.9876821058977193,
+          "per_layer": [
+            {
+              "layer": 0,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 1,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 2,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 3,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 4,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 5,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 6,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 7,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 8,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 9,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 10,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 11,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 12,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 13,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 14,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            },
+            {
+              "layer": 15,
+              "sparsity": 0.199462890625,
+              "zeros": 2509824,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.19921875,
+                "attn.c_proj": 0.19921875,
+                "mlp.c_fc": 0.19921875,
+                "mlp.c_proj": 0.199951171875
+              }
+            }
+          ]
+        }
+      },
+      "ppl": {
+        "loss": 0.12696002388319058,
+        "ppl": 1.1353716291253935,
+        "digit_loss": 0.1865035704233761,
+        "digit_ppl": 1.2050289245414565,
+        "atom_loss": 0.536127581612809,
+        "atom_ppl": 1.709374615364344,
+        "keyword_loss": 3.508157760734321e-08,
+        "keyword_ppl": 1.0000000350815783,
+        "sg_loss": 0.9897274628281594,
+        "sg_ppl": 2.690501110856081,
+        "n_sequences": 200,
+        "n_tokens": 69452,
+        "n_digit_tokens": 34350
+      },
+      "test_csp": {
+        "n_prompts": 24,
+        "sensible_rate": 100.0,
+        "parseable_rate": 100.0,
+        "formula_consistent_rate": 100.0,
+        "multiplicity_consistent_rate": 100.0,
+        "space_group_consistent_rate": 100.0,
+        "bond_reasonable_rate": 100.0,
+        "valid_rate": 100.0,
+        "struct_valid_cdvae_rate": 100.0,
+        "avg_bond_score": 1.0,
+        "csp_match_rate": 12.5,
+        "csp_mean_rmsd": 0.13137608024465322,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 4.409677933533069,
+        "median_vol_rel_err": 0.0013391639033916805,
+        "avg_new_tokens": 244.79166666666666,
+        "avg_sec_per_cif": 1.6406815746666676,
+        "tokens_per_sec": 149.2012042107563,
+        "total_gen_time_s": 39.37635779200002
+      },
+      "challenge_csp": {
+        "n_prompts": 16,
+        "sensible_rate": 100.0,
+        "parseable_rate": 87.5,
+        "formula_consistent_rate": 81.25,
+        "multiplicity_consistent_rate": 87.5,
+        "space_group_consistent_rate": 87.5,
+        "bond_reasonable_rate": 43.75,
+        "valid_rate": 43.75,
+        "struct_valid_cdvae_rate": 81.25,
+        "avg_bond_score": 0.7516410179005055,
+        "csp_match_rate": 37.5,
+        "csp_mean_rmsd": 0.2269453349858547,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 0.3285236071116599,
+        "median_vol_rel_err": 0.011232256711263426,
+        "avg_new_tokens": 453.25,
+        "avg_sec_per_cif": 4.5689589505625,
+        "tokens_per_sec": 99.20202936911895,
+        "total_gen_time_s": 73.103343209
+      },
+      "total_config_time_s": 149.16115975000002
+    },
+    {
+      "tag": "unstruct_30",
+      "sparsity_type": "unstructured",
+      "target_sparsity": 0.3,
+      "prune_meta": {
+        "method": "wanda_per_output",
+        "sparsity_type": "unstructured",
+        "target_sparsity": 0.3,
+        "prune_n": 0,
+        "prune_m": 0,
+        "actual_linear_sparsity": 0.2998046875,
+        "overall_sparsity": 0.29611172510800765,
+        "prune_time_s": 1.2471559580000076,
+        "sparsity_stats": {
+          "linear_sparsity": 0.2998046875,
+          "linear_zeros": 60358656,
+          "linear_params": 201326592,
+          "total_params": 203837440,
+          "non_emb_params": 201740288,
+          "overall_sparsity": 0.29611172510800765,
+          "linear_share_of_total": 0.9876821058977193,
+          "per_layer": [
+            {
+              "layer": 0,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 1,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 2,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 3,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 4,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 5,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 6,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 7,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 8,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 9,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 10,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 11,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 12,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 13,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 14,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            },
+            {
+              "layer": 15,
+              "sparsity": 0.2998046875,
+              "zeros": 3772416,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.2998046875,
+                "attn.c_proj": 0.2998046875,
+                "mlp.c_fc": 0.2998046875,
+                "mlp.c_proj": 0.2998046875
+              }
+            }
+          ]
+        }
+      },
+      "ppl": {
+        "loss": 0.12919384275775952,
+        "ppl": 1.1379106785326183,
+        "digit_loss": 0.19097962003260893,
+        "digit_ppl": 1.2104347832085143,
+        "atom_loss": 0.5369479255920441,
+        "atom_ppl": 1.710777465869626,
+        "keyword_loss": 4.874806035916533e-08,
+        "keyword_ppl": 1.0000000487480616,
+        "sg_loss": 0.9887868571281433,
+        "sg_ppl": 2.6879715999979723,
+        "n_sequences": 200,
+        "n_tokens": 69452,
+        "n_digit_tokens": 34350
+      },
+      "test_csp": {
+        "n_prompts": 24,
+        "sensible_rate": 100.0,
+        "parseable_rate": 100.0,
+        "formula_consistent_rate": 100.0,
+        "multiplicity_consistent_rate": 100.0,
+        "space_group_consistent_rate": 100.0,
+        "bond_reasonable_rate": 95.83333333333333,
+        "valid_rate": 95.83333333333333,
+        "struct_valid_cdvae_rate": 100.0,
+        "avg_bond_score": 0.9934210526315789,
+        "csp_match_rate": 12.5,
+        "csp_mean_rmsd": 0.13789264086249536,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 4.440125577492292,
+        "median_vol_rel_err": 0.0017938441607549857,
+        "avg_new_tokens": 244.79166666666666,
+        "avg_sec_per_cif": 1.6546086840416667,
+        "tokens_per_sec": 147.94535350118002,
+        "total_gen_time_s": 39.710608417
+      },
+      "challenge_csp": {
+        "n_prompts": 16,
+        "sensible_rate": 100.0,
+        "parseable_rate": 81.25,
+        "formula_consistent_rate": 81.25,
+        "multiplicity_consistent_rate": 81.25,
+        "space_group_consistent_rate": 81.25,
+        "bond_reasonable_rate": 37.5,
+        "valid_rate": 37.5,
+        "struct_valid_cdvae_rate": 81.25,
+        "avg_bond_score": 0.7587359935880873,
+        "csp_match_rate": 43.75,
+        "csp_mean_rmsd": 0.2208219584263049,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 0.36408688696642905,
+        "median_vol_rel_err": 0.004599567002507902,
+        "avg_new_tokens": 459.75,
+        "avg_sec_per_cif": 4.80409700525,
+        "tokens_per_sec": 95.69956632798574,
+        "total_gen_time_s": 76.865552084
+      },
+      "total_config_time_s": 153.30726570899998
+    },
+    {
+      "tag": "unstruct_40",
+      "sparsity_type": "unstructured",
+      "target_sparsity": 0.4,
+      "prune_meta": {
+        "method": "wanda_per_output",
+        "sparsity_type": "unstructured",
+        "target_sparsity": 0.4,
+        "prune_n": 0,
+        "prune_m": 0,
+        "actual_linear_sparsity": 0.3995768229166667,
+        "overall_sparsity": 0.39465487792625337,
+        "prune_time_s": 1.261379207999994,
+        "sparsity_stats": {
+          "linear_sparsity": 0.3995768229166667,
+          "linear_zeros": 80445440,
+          "linear_params": 201326592,
+          "total_params": 203837440,
+          "non_emb_params": 201740288,
+          "overall_sparsity": 0.39465487792625337,
+          "linear_share_of_total": 0.9876821058977193,
+          "per_layer": [
+            {
+              "layer": 0,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 1,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 2,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 3,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 4,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 5,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 6,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 7,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 8,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 9,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 10,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 11,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 12,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 13,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 14,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            },
+            {
+              "layer": 15,
+              "sparsity": 0.3995768229166667,
+              "zeros": 5027840,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.3994140625,
+                "attn.c_proj": 0.3994140625,
+                "mlp.c_fc": 0.3994140625,
+                "mlp.c_proj": 0.39990234375
+              }
+            }
+          ]
+        }
+      },
+      "ppl": {
+        "loss": 0.13634341942483377,
+        "ppl": 1.1460754105786233,
+        "digit_loss": 0.2053667724254003,
+        "digit_ppl": 1.2279753698831597,
+        "atom_loss": 0.5370094265508158,
+        "atom_ppl": 1.7108826835594833,
+        "keyword_loss": 8.821478250605911e-08,
+        "keyword_ppl": 1.0000000882147864,
+        "sg_loss": 1.0002689346671105,
+        "sg_ppl": 2.719012966987536,
+        "n_sequences": 200,
+        "n_tokens": 69452,
+        "n_digit_tokens": 34350
+      },
+      "test_csp": {
+        "n_prompts": 24,
+        "sensible_rate": 100.0,
+        "parseable_rate": 100.0,
+        "formula_consistent_rate": 100.0,
+        "multiplicity_consistent_rate": 100.0,
+        "space_group_consistent_rate": 100.0,
+        "bond_reasonable_rate": 95.83333333333333,
+        "valid_rate": 95.83333333333333,
+        "struct_valid_cdvae_rate": 100.0,
+        "avg_bond_score": 0.9953703703703703,
+        "csp_match_rate": 12.5,
+        "csp_mean_rmsd": 0.1423854907042483,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 4.488711303268476,
+        "median_vol_rel_err": 0.001612653332234436,
+        "avg_new_tokens": 244.79166666666666,
+        "avg_sec_per_cif": 1.654697685791665,
+        "tokens_per_sec": 147.93739591746015,
+        "total_gen_time_s": 39.712744458999964
+      },
+      "challenge_csp": {
+        "n_prompts": 16,
+        "sensible_rate": 100.0,
+        "parseable_rate": 81.25,
+        "formula_consistent_rate": 81.25,
+        "multiplicity_consistent_rate": 81.25,
+        "space_group_consistent_rate": 75.0,
+        "bond_reasonable_rate": 25.0,
+        "valid_rate": 25.0,
+        "struct_valid_cdvae_rate": 68.75,
+        "avg_bond_score": 0.6398970878401453,
+        "csp_match_rate": 25.0,
+        "csp_mean_rmsd": 0.25648175502149845,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 0.5280624949889717,
+        "median_vol_rel_err": 0.02071444758909409,
+        "avg_new_tokens": 459.5625,
+        "avg_sec_per_cif": 4.940935570312497,
+        "tokens_per_sec": 93.01123106345915,
+        "total_gen_time_s": 79.05496912499996
+      },
+      "total_config_time_s": 152.63759845799996
+    },
+    {
+      "tag": "unstruct_50",
+      "sparsity_type": "unstructured",
+      "target_sparsity": 0.5,
+      "prune_meta": {
+        "method": "wanda_per_output",
+        "sparsity_type": "unstructured",
+        "target_sparsity": 0.5,
+        "prune_n": 0,
+        "prune_m": 0,
+        "actual_linear_sparsity": 0.5,
+        "overall_sparsity": 0.49384105294885966,
+        "prune_time_s": 1.3035077920000049,
+        "sparsity_stats": {
+          "linear_sparsity": 0.5,
+          "linear_zeros": 100663296,
+          "linear_params": 201326592,
+          "total_params": 203837440,
+          "non_emb_params": 201740288,
+          "overall_sparsity": 0.49384105294885966,
+          "linear_share_of_total": 0.9876821058977193,
+          "per_layer": [
+            {
+              "layer": 0,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 1,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 2,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 3,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 4,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 5,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 6,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 7,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 8,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 9,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 10,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 11,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 12,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 13,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 14,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 15,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            }
+          ]
+        }
+      },
+      "ppl": {
+        "loss": 0.1607775014508109,
+        "ppl": 1.1744236321871446,
+        "digit_loss": 0.2543358242251467,
+        "digit_ppl": 1.2896048120932428,
+        "atom_loss": 0.538256702958393,
+        "atom_ppl": 1.7130179585290455,
+        "keyword_loss": 2.821418339798194e-07,
+        "keyword_ppl": 1.0000002821418739,
+        "sg_loss": 1.0483055347204209,
+        "sg_ppl": 2.8528130276082018,
+        "n_sequences": 200,
+        "n_tokens": 69452,
+        "n_digit_tokens": 34350
+      },
+      "test_csp": {
+        "n_prompts": 24,
+        "sensible_rate": 100.0,
+        "parseable_rate": 95.83333333333333,
+        "formula_consistent_rate": 95.83333333333333,
+        "multiplicity_consistent_rate": 95.83333333333333,
+        "space_group_consistent_rate": 95.83333333333333,
+        "bond_reasonable_rate": 91.66666666666667,
+        "valid_rate": 91.66666666666667,
+        "struct_valid_cdvae_rate": 95.83333333333333,
+        "avg_bond_score": 0.9464285714285715,
+        "csp_match_rate": 12.5,
+        "csp_mean_rmsd": 0.14111098706467576,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 4.212933813151944,
+        "median_vol_rel_err": 0.002480808199622286,
+        "avg_new_tokens": 244.79166666666666,
+        "avg_sec_per_cif": 1.6901797777916652,
+        "tokens_per_sec": 144.83173321745906,
+        "total_gen_time_s": 40.56431466699996
+      },
+      "challenge_csp": {
+        "n_prompts": 16,
+        "sensible_rate": 100.0,
+        "parseable_rate": 81.25,
+        "formula_consistent_rate": 81.25,
+        "multiplicity_consistent_rate": 75.0,
+        "space_group_consistent_rate": 81.25,
+        "bond_reasonable_rate": 18.75,
+        "valid_rate": 18.75,
+        "struct_valid_cdvae_rate": 68.75,
+        "avg_bond_score": 0.6285087121054298,
+        "csp_match_rate": 12.5,
+        "csp_mean_rmsd": 0.23809869549201032,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 0.5600503516796107,
+        "median_vol_rel_err": 0.02258790981672455,
+        "avg_new_tokens": 467.4375,
+        "avg_sec_per_cif": 4.829918205750005,
+        "tokens_per_sec": 96.7795892368357,
+        "total_gen_time_s": 77.27869129200008
+      },
+      "total_config_time_s": 152.889091667
+    },
+    {
+      "tag": "unstruct_60",
+      "sparsity_type": "unstructured",
+      "target_sparsity": 0.6,
+      "prune_meta": {
+        "method": "wanda_per_output",
+        "sparsity_type": "unstructured",
+        "target_sparsity": 0.6,
+        "prune_n": 0,
+        "prune_m": 0,
+        "actual_linear_sparsity": 0.5996907552083334,
+        "overall_sparsity": 0.5923038279915603,
+        "prune_time_s": 1.3105119169999853,
+        "sparsity_stats": {
+          "linear_sparsity": 0.5996907552083334,
+          "linear_zeros": 120733696,
+          "linear_params": 201326592,
+          "total_params": 203837440,
+          "non_emb_params": 201740288,
+          "overall_sparsity": 0.5923038279915603,
+          "linear_share_of_total": 0.9876821058977193,
+          "per_layer": [
+            {
+              "layer": 0,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 1,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 2,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 3,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 4,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 5,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 6,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 7,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 8,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 9,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 10,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 11,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 12,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 13,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 14,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            },
+            {
+              "layer": 15,
+              "sparsity": 0.5996907552083334,
+              "zeros": 7545856,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.599609375,
+                "attn.c_proj": 0.599609375,
+                "mlp.c_fc": 0.599609375,
+                "mlp.c_proj": 0.599853515625
+              }
+            }
+          ]
+        }
+      },
+      "ppl": {
+        "loss": 0.22891017538346514,
+        "ppl": 1.257229103815588,
+        "digit_loss": 0.387318255162135,
+        "digit_ppl": 1.473025214560865,
+        "atom_loss": 0.5616941522460216,
+        "atom_ppl": 1.7536409198118363,
+        "keyword_loss": 8.106610122402865e-06,
+        "keyword_ppl": 1.0000081066429811,
+        "sg_loss": 1.200504656136036,
+        "sg_ppl": 3.3217928629651547,
+        "n_sequences": 200,
+        "n_tokens": 69452,
+        "n_digit_tokens": 34350
+      },
+      "test_csp": {
+        "n_prompts": 24,
+        "sensible_rate": 100.0,
+        "parseable_rate": 95.83333333333333,
+        "formula_consistent_rate": 95.83333333333333,
+        "multiplicity_consistent_rate": 91.66666666666667,
+        "space_group_consistent_rate": 91.66666666666667,
+        "bond_reasonable_rate": 79.16666666666667,
+        "valid_rate": 79.16666666666667,
+        "struct_valid_cdvae_rate": 95.83333333333333,
+        "avg_bond_score": 0.8964814814814814,
+        "csp_match_rate": 12.5,
+        "csp_mean_rmsd": 0.13562912396168716,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 4.102884749491434,
+        "median_vol_rel_err": 0.005459472658042444,
+        "avg_new_tokens": 245.83333333333334,
+        "avg_sec_per_cif": 1.6970146249999989,
+        "tokens_per_sec": 144.86223613619916,
+        "total_gen_time_s": 40.728350999999975
+      },
+      "challenge_csp": {
+        "n_prompts": 16,
+        "sensible_rate": 100.0,
+        "parseable_rate": 81.25,
+        "formula_consistent_rate": 68.75,
+        "multiplicity_consistent_rate": 62.5,
+        "space_group_consistent_rate": 81.25,
+        "bond_reasonable_rate": 18.75,
+        "valid_rate": 18.75,
+        "struct_valid_cdvae_rate": 68.75,
+        "avg_bond_score": 0.5807474637726407,
+        "csp_match_rate": 12.5,
+        "csp_mean_rmsd": 0.22153444810105638,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 0.6497759169871361,
+        "median_vol_rel_err": 0.05958978701266923,
+        "avg_new_tokens": 462.3125,
+        "avg_sec_per_cif": 4.876609528687503,
+        "tokens_per_sec": 94.80203351947011,
+        "total_gen_time_s": 78.02575245900005
+      },
+      "total_config_time_s": 154.17708341599996
+    },
+    {
+      "tag": "unstruct_70",
+      "sparsity_type": "unstructured",
+      "target_sparsity": 0.7,
+      "prune_meta": {
+        "method": "wanda_per_output",
+        "sparsity_type": "unstructured",
+        "target_sparsity": 0.7,
+        "prune_n": 0,
+        "prune_m": 0,
+        "actual_linear_sparsity": 0.699462890625,
+        "overall_sparsity": 0.6908469808098061,
+        "prune_time_s": 1.3128136249999898,
+        "sparsity_stats": {
+          "linear_sparsity": 0.699462890625,
+          "linear_zeros": 140820480,
+          "linear_params": 201326592,
+          "total_params": 203837440,
+          "non_emb_params": 201740288,
+          "overall_sparsity": 0.6908469808098061,
+          "linear_share_of_total": 0.9876821058977193,
+          "per_layer": [
+            {
+              "layer": 0,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 1,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 2,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 3,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 4,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 5,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 6,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 7,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 8,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 9,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 10,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 11,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 12,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 13,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 14,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            },
+            {
+              "layer": 15,
+              "sparsity": 0.699462890625,
+              "zeros": 8801280,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.69921875,
+                "attn.c_proj": 0.69921875,
+                "mlp.c_fc": 0.69921875,
+                "mlp.c_proj": 0.699951171875
+              }
+            }
+          ]
+        }
+      },
+      "ppl": {
+        "loss": 1.2791396557773265,
+        "ppl": 3.5935467080809986,
+        "digit_loss": 1.2904555585880642,
+        "digit_ppl": 3.634441879886821,
+        "atom_loss": 4.01921035714011,
+        "atom_ppl": 55.65713920753954,
+        "keyword_loss": 1.5341986683436803,
+        "keyword_ppl": 4.637607778654369,
+        "sg_loss": 2.6469135332107543,
+        "sg_ppl": 14.110420023503968,
+        "n_sequences": 200,
+        "n_tokens": 69452,
+        "n_digit_tokens": 34350
+      },
+      "test_csp": {
+        "n_prompts": 24,
+        "sensible_rate": 16.666666666666668,
+        "parseable_rate": 0.0,
+        "formula_consistent_rate": 0.0,
+        "multiplicity_consistent_rate": 0.0,
+        "space_group_consistent_rate": 0.0,
+        "bond_reasonable_rate": 0.0,
+        "valid_rate": 0.0,
+        "struct_valid_cdvae_rate": 0.0,
+        "avg_bond_score": 0.0,
+        "csp_match_rate": 0.0,
+        "csp_mean_rmsd": null,
+        "unique_of_valid_rate": 0.0,
+        "wdist_density": null,
+        "median_vol_rel_err": null,
+        "avg_new_tokens": 636.2083333333334,
+        "avg_sec_per_cif": 4.588670480875,
+        "tokens_per_sec": 138.6476400920418,
+        "total_gen_time_s": 110.128091541
+      },
+      "challenge_csp": {
+        "n_prompts": 16,
+        "sensible_rate": 56.25,
+        "parseable_rate": 0.0,
+        "formula_consistent_rate": 0.0,
+        "multiplicity_consistent_rate": 0.0,
+        "space_group_consistent_rate": 0.0,
+        "bond_reasonable_rate": 0.0,
+        "valid_rate": 0.0,
+        "struct_valid_cdvae_rate": 0.0,
+        "avg_bond_score": 0.0,
+        "csp_match_rate": 0.0,
+        "csp_mean_rmsd": null,
+        "unique_of_valid_rate": 0.0,
+        "wdist_density": null,
+        "median_vol_rel_err": null,
+        "avg_new_tokens": 650.0,
+        "avg_sec_per_cif": 4.900524296874991,
+        "tokens_per_sec": 132.6388689501035,
+        "total_gen_time_s": 78.40838874999986
+      },
+      "total_config_time_s": 214.0210911250001
+    },
+    {
+      "tag": "nm_4_8",
+      "sparsity_type": "4:8",
+      "target_sparsity": 0.5,
+      "prune_meta": {
+        "method": "wanda_per_output",
+        "sparsity_type": "4:8",
+        "target_sparsity": 0.5,
+        "prune_n": 4,
+        "prune_m": 8,
+        "actual_linear_sparsity": 0.5,
+        "overall_sparsity": 0.49384105294885966,
+        "prune_time_s": 0.5216374999999971,
+        "sparsity_stats": {
+          "linear_sparsity": 0.5,
+          "linear_zeros": 100663296,
+          "linear_params": 201326592,
+          "total_params": 203837440,
+          "non_emb_params": 201740288,
+          "overall_sparsity": 0.49384105294885966,
+          "linear_share_of_total": 0.9876821058977193,
+          "per_layer": [
+            {
+              "layer": 0,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 1,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 2,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 3,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 4,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 5,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 6,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 7,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 8,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 9,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 10,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 11,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 12,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 13,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 14,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 15,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            }
+          ]
+        }
+      },
+      "ppl": {
+        "loss": 0.18753597103752298,
+        "ppl": 1.2062736395549334,
+        "digit_loss": 0.30715995510939775,
+        "digit_ppl": 1.359558418995967,
+        "atom_loss": 0.5459786851320403,
+        "atom_ppl": 1.7262970571645255,
+        "keyword_loss": 2.0111901851903116e-06,
+        "keyword_ppl": 1.0000020111922077,
+        "sg_loss": 1.0609837189316749,
+        "sg_ppl": 2.8892117640868378,
+        "n_sequences": 200,
+        "n_tokens": 69452,
+        "n_digit_tokens": 34350
+      },
+      "test_csp": {
+        "n_prompts": 24,
+        "sensible_rate": 100.0,
+        "parseable_rate": 100.0,
+        "formula_consistent_rate": 95.83333333333333,
+        "multiplicity_consistent_rate": 100.0,
+        "space_group_consistent_rate": 95.83333333333333,
+        "bond_reasonable_rate": 91.66666666666667,
+        "valid_rate": 91.66666666666667,
+        "struct_valid_cdvae_rate": 95.83333333333333,
+        "avg_bond_score": 0.9553571428571429,
+        "csp_match_rate": 12.5,
+        "csp_mean_rmsd": 0.10598987318793739,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 4.636370741663448,
+        "median_vol_rel_err": 0.0035037748617102954,
+        "avg_new_tokens": 244.75,
+        "avg_sec_per_cif": 1.7194684565833331,
+        "tokens_per_sec": 142.34050009055127,
+        "total_gen_time_s": 41.267242958
+      },
+      "challenge_csp": {
+        "n_prompts": 16,
+        "sensible_rate": 100.0,
+        "parseable_rate": 75.0,
+        "formula_consistent_rate": 75.0,
+        "multiplicity_consistent_rate": 75.0,
+        "space_group_consistent_rate": 75.0,
+        "bond_reasonable_rate": 25.0,
+        "valid_rate": 25.0,
+        "struct_valid_cdvae_rate": 62.5,
+        "avg_bond_score": 0.5463173935968053,
+        "csp_match_rate": 18.75,
+        "csp_mean_rmsd": 0.25686050670607535,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 0.5232348551866951,
+        "median_vol_rel_err": 0.02889675267910441,
+        "avg_new_tokens": 474.4375,
+        "avg_sec_per_cif": 4.855067703125002,
+        "tokens_per_sec": 97.72005850600696,
+        "total_gen_time_s": 77.68108325000003
+      },
+      "total_config_time_s": 151.58797070800006
+    },
+    {
+      "tag": "nm_2_4",
+      "sparsity_type": "2:4",
+      "target_sparsity": 0.5,
+      "prune_meta": {
+        "method": "wanda_per_output",
+        "sparsity_type": "2:4",
+        "target_sparsity": 0.5,
+        "prune_n": 2,
+        "prune_m": 4,
+        "actual_linear_sparsity": 0.5,
+        "overall_sparsity": 0.49384105294885966,
+        "prune_time_s": 0.5360203339998861,
+        "sparsity_stats": {
+          "linear_sparsity": 0.5,
+          "linear_zeros": 100663296,
+          "linear_params": 201326592,
+          "total_params": 203837440,
+          "non_emb_params": 201740288,
+          "overall_sparsity": 0.49384105294885966,
+          "linear_share_of_total": 0.9876821058977193,
+          "per_layer": [
+            {
+              "layer": 0,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 1,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 2,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 3,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 4,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 5,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 6,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 7,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 8,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 9,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 10,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 11,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 12,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 13,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 14,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            },
+            {
+              "layer": 15,
+              "sparsity": 0.5,
+              "zeros": 6291456,
+              "params": 12582912,
+              "submodules": {
+                "attn.c_attn": 0.5,
+                "attn.c_proj": 0.5,
+                "mlp.c_fc": 0.5,
+                "mlp.c_proj": 0.5
+              }
+            }
+          ]
+        }
+      },
+      "ppl": {
+        "loss": 0.22516013133747612,
+        "ppl": 1.2525232683602747,
+        "digit_loss": 0.37970653506172103,
+        "digit_ppl": 1.4618555231384762,
+        "atom_loss": 0.5563178689300221,
+        "atom_ppl": 1.744238148023406,
+        "keyword_loss": 4.7071059774940034e-05,
+        "keyword_ppl": 1.0000470721676347,
+        "sg_loss": 1.1658356484770775,
+        "sg_ppl": 3.208603027451057,
+        "n_sequences": 200,
+        "n_tokens": 69452,
+        "n_digit_tokens": 34350
+      },
+      "test_csp": {
+        "n_prompts": 24,
+        "sensible_rate": 100.0,
+        "parseable_rate": 95.83333333333333,
+        "formula_consistent_rate": 87.5,
+        "multiplicity_consistent_rate": 87.5,
+        "space_group_consistent_rate": 87.5,
+        "bond_reasonable_rate": 83.33333333333333,
+        "valid_rate": 79.16666666666667,
+        "struct_valid_cdvae_rate": 91.66666666666667,
+        "avg_bond_score": 0.8733333333333334,
+        "csp_match_rate": 12.5,
+        "csp_mean_rmsd": 0.1350448374670139,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 5.064793577228224,
+        "median_vol_rel_err": 0.007519734947935048,
+        "avg_new_tokens": 246.04166666666666,
+        "avg_sec_per_cif": 1.7894612308750009,
+        "tokens_per_sec": 137.49482940536163,
+        "total_gen_time_s": 42.94706954100002
+      },
+      "challenge_csp": {
+        "n_prompts": 16,
+        "sensible_rate": 100.0,
+        "parseable_rate": 68.75,
+        "formula_consistent_rate": 56.25,
+        "multiplicity_consistent_rate": 50.0,
+        "space_group_consistent_rate": 68.75,
+        "bond_reasonable_rate": 12.5,
+        "valid_rate": 12.5,
+        "struct_valid_cdvae_rate": 56.25,
+        "avg_bond_score": 0.48215598853896724,
+        "csp_match_rate": 12.5,
+        "csp_mean_rmsd": 0.2065879350084516,
+        "unique_of_valid_rate": 100.0,
+        "wdist_density": 1.2046102085268016,
+        "median_vol_rel_err": 0.04270500617934019,
+        "avg_new_tokens": 468.375,
+        "avg_sec_per_cif": 4.871634843750002,
+        "tokens_per_sec": 96.1432896804438,
+        "total_gen_time_s": 77.94615750000003
+      },
+      "total_config_time_s": 154.62511595799992
+    }
+  ]
+}

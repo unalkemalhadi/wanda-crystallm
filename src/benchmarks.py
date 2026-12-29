@@ -15,7 +15,9 @@ Comprehensive benchmark suite for CrystaLLM Wanda pruning:
 from __future__ import annotations
 
 import csv
+import gzip
 import math
+import pickle
 import re
 import tarfile
 import warnings
@@ -235,6 +237,30 @@ def cif_to_expanded_structure(raw_cif: str):
     return Structure.from_str(cif, fmt="cif"), cif
 
 
+def _iter_test_cif_records(archive_path: Path):
+    """Yield (stem_name, raw_cif_str) from either .tar.gz or CrystaLLM's .pkl.gz/.pkl."""
+    name_lower = archive_path.name.lower()
+    if name_lower.endswith(".pkl.gz"):
+        with gzip.open(archive_path, "rb") as f:
+            records = pickle.load(f)
+        for cif_id, raw_cif in records:
+            yield Path(str(cif_id)).stem, raw_cif
+    elif name_lower.endswith(".pkl"):
+        with open(archive_path, "rb") as f:
+            records = pickle.load(f)
+        for cif_id, raw_cif in records:
+            yield Path(str(cif_id)).stem, raw_cif
+    else:
+        with tarfile.open(archive_path, "r:gz") as tar:
+            for member in tar:
+                if not member.isfile() or not member.name.endswith(".cif"):
+                    continue
+                f = tar.extractfile(member)
+                if f is None:
+                    continue
+                yield Path(member.name).stem, f.read().decode("utf-8", errors="ignore")
+
+
 def load_test_cifs_for_eval(
     tar_path: Path,
     tokenizer: CIFTokenizer,
@@ -242,7 +268,7 @@ def load_test_cifs_for_eval(
     n_csp: int = 40,
 ) -> Tuple[List[List[int]], List[Dict[str, object]]]:
     """
-    Load held-out test CIFs from cifs_v1_test.tar.gz:
+    Load held-out test CIFs from cifs_v1_test.tar.gz (or exact equivalent cifs_v1_test.pkl.gz):
       - `n_ppl` tokenized sequences for Test PPL & Digit PPL
       - `n_csp` prompts (formula + space group) paired with ground-truth pymatgen Structures
         for crystallographic validity & CSP Match Rate / RMSD evaluation.
@@ -257,43 +283,37 @@ def load_test_cifs_for_eval(
     csp_entries: List[Dict[str, object]] = []
     max_needed = max(n_ppl, n_csp * 2)
 
-    with tarfile.open(tar_path, "r:gz") as tar:
-        for member in tar:
-            if not member.isfile() or not member.name.endswith(".cif"):
-                continue
-            f = tar.extractfile(member)
-            if f is None:
-                continue
-            cif = clean_cif_for_tokenization(f.read().decode("utf-8", errors="ignore"))
-            if len(ppl_seqs) < n_ppl:
-                ids = tokenizer.encode(tokenizer.tokenize_cif(cif))
-                if len(ids) >= 10:
-                    ppl_seqs.append(ids)
+    for stem_name, raw_cif in _iter_test_cif_records(tar_path):
+        cif = clean_cif_for_tokenization(raw_cif)
+        if len(ppl_seqs) < n_ppl:
+            ids = tokenizer.encode(tokenizer.tokenize_cif(cif))
+            if len(ids) >= 10:
+                ppl_seqs.append(ids)
 
-            if len(csp_entries) < n_csp:
-                m = pattern.search(cif)
-                if m:
-                    prompt = cif[m.start() : m.end()]
-                    prompt = re.sub(r"^[ \t]+|[ \t]+$", "", prompt, flags=re.MULTILINE)
-                    try:
-                        gt_struct, _ = cif_to_expanded_structure(cif)
-                        if len(gt_struct) <= 120:
-                            csp_entries.append(
-                                {
-                                    "name": Path(member.name).stem,
-                                    "prompt": prompt,
-                                    "gt_structure": gt_struct,
-                                    "gt_density": float(gt_struct.density),
-                                    "gt_formula": gt_struct.composition.reduced_formula,
-                                }
-                            )
-                    except Exception:
-                        pass
+        if len(csp_entries) < n_csp:
+            m = pattern.search(cif)
+            if m:
+                prompt = cif[m.start() : m.end()]
+                prompt = re.sub(r"^[ \t]+|[ \t]+$", "", prompt, flags=re.MULTILINE)
+                try:
+                    gt_struct, _ = cif_to_expanded_structure(cif)
+                    if len(gt_struct) <= 120:
+                        csp_entries.append(
+                            {
+                                "name": stem_name,
+                                "prompt": prompt,
+                                "gt_structure": gt_struct,
+                                "gt_density": float(gt_struct.density),
+                                "gt_formula": gt_struct.composition.reduced_formula,
+                            }
+                        )
+                except Exception:
+                    pass
 
-            if len(ppl_seqs) >= n_ppl and len(csp_entries) >= n_csp:
-                break
-            if len(ppl_seqs) >= max_needed and len(csp_entries) >= n_csp:
-                break
+        if len(ppl_seqs) >= n_ppl and len(csp_entries) >= n_csp:
+            break
+        if len(ppl_seqs) >= max_needed and len(csp_entries) >= n_csp:
+            break
 
     return ppl_seqs, csp_entries
 
