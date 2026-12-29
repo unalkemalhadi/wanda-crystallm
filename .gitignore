@@ -1,5 +1,6 @@
 # Large model checkpoints & raw Zenodo archives (re-download via download_assets.py)
 data/crystallm_v1_*/
+data/mp_20/
 data/*.tar.gz
 data/*.zip
 data/*.part

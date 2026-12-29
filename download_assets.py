@@ -22,6 +22,19 @@ ASSETS = [
     ("crystallm_v1_large.tar.gz", "tar"),
 ]
 
+MP20_ASSETS = [
+    ("mp_20_train_prep.pkl.gz", "keep"),
+    ("mp_20_val_prep.pkl.gz", "keep"),
+    ("mp_20_test_prep.pkl.gz", "keep"),
+    ("mp_20_test_orig.pkl.gz", "keep"),
+    ("prompts_mp_20_test.tar.gz", "keep"),
+    ("crystallm_mp_20_small.tar.gz", "tar"),
+]
+
+MP20_LARGE_ASSETS = [
+    ("crystallm_mp_20_large.tar.gz", "tar"),
+]
+
 
 def download_file(url: str, dest: Path, force: bool = False, retries: int = 5) -> None:
     if dest.exists() and not force:
@@ -99,25 +112,45 @@ def extract_if_needed(archive: Path, kind: str, data_dir: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Download CrystaLLM-Large + train/val CIF archives.")
+    parser = argparse.ArgumentParser(description="Download CrystaLLM assets from Zenodo 10642388.")
+    parser.add_argument(
+        "--suite",
+        default="v1",
+        choices=["v1", "mp20", "mp20_large", "mp20_all"],
+        help="Asset bundle to download.",
+    )
     parser.add_argument(
         "--data-dir",
         type=Path,
-        default=Path(__file__).resolve().parent / "data",
+        default=None,
     )
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--only", nargs="*", default=None, help="Optional subset of asset filenames.")
     args = parser.parse_args()
 
-    args.data_dir.mkdir(parents=True, exist_ok=True)
-    for fname, kind in ASSETS:
+    default_root = Path(__file__).resolve().parent / "data"
+    if args.suite == "v1":
+        asset_list = ASSETS
+        data_dir = args.data_dir or default_root
+    elif args.suite == "mp20":
+        asset_list = MP20_ASSETS
+        data_dir = args.data_dir or (default_root / "mp_20")
+    elif args.suite == "mp20_large":
+        asset_list = MP20_LARGE_ASSETS
+        data_dir = args.data_dir or (default_root / "mp_20")
+    else:
+        asset_list = MP20_ASSETS + MP20_LARGE_ASSETS
+        data_dir = args.data_dir or (default_root / "mp_20")
+
+    data_dir.mkdir(parents=True, exist_ok=True)
+    for fname, kind in asset_list:
         if args.only and fname not in args.only:
             continue
-        dest = args.data_dir / fname
+        dest = data_dir / fname
         download_file(f"{ZENODO_BASE}/{fname}?download=1", dest, force=args.force)
-        extract_if_needed(dest, kind, args.data_dir)
+        extract_if_needed(dest, kind, data_dir)
 
-    print("All requested assets ready in:", args.data_dir, flush=True)
+    print("All requested assets ready in:", data_dir, flush=True)
 
 
 if __name__ == "__main__":

@@ -327,6 +327,60 @@ def verify_batched_kv_equivalence(model: GPT) -> float:
 
 
 @torch.no_grad()
+def _forward_kv_static(
+    model: GPT,
+    idx: torch.Tensor,
+    pos: torch.Tensor,
+    k_caches: List[torch.Tensor],
+    v_caches: List[torch.Tensor],
+    kv_offset: int,
+    attn_mask: Optional[torch.Tensor],
+    is_causal: bool = False,
+) -> torch.Tensor:
+    """
+    Zero-allocation static KV-cached forward pass: writes K/V directly into
+    pre-allocated (B, nh, max_total_len, hs) buffers at [:, :, kv_offset:kv_offset+T, :].
+    """
+    B, T = idx.size()
+    x = model.transformer.wte(idx) + model.transformer.wpe(pos)
+    kv_end = kv_offset + T
+
+    for i, block in enumerate(model.transformer.h):
+        h = block.ln_1(x)
+        attn = block.attn
+        C = attn.n_embd
+        nh = attn.n_head
+        hs = C // nh
+
+        q, k, v = attn.c_attn(h).split(C, dim=2)
+        q = q.view(B, T, nh, hs).transpose(1, 2)
+        k = k.view(B, T, nh, hs).transpose(1, 2)
+        v = v.view(B, T, nh, hs).transpose(1, 2)
+
+        k_caches[i][:, :, kv_offset:kv_end, :] = k
+        v_caches[i][:, :, kv_offset:kv_end, :] = v
+
+        k_view = k_caches[i][:, :, :kv_end, :]
+        v_view = v_caches[i][:, :, :kv_end, :]
+
+        y = F.scaled_dot_product_attention(
+            q,
+            k_view,
+            v_view,
+            attn_mask=attn_mask,
+            dropout_p=0.0,
+            is_causal=(is_causal and attn_mask is None),
+        )
+        y = y.transpose(1, 2).contiguous().view(B, T, C)
+        x = x + attn.c_proj(y)
+        x = x + block.mlp(block.ln_2(x))
+
+    x = model.transformer.ln_f(x)
+    logits = model.lm_head(x[:, [-1], :])
+    return logits
+
+
+@torch.no_grad()
 def generate_cifs_batched(
     model: GPT,
     tokenizer: CIFTokenizer,
@@ -336,16 +390,23 @@ def generate_cifs_batched(
     top_k: int = 10,
     seeds: Optional[Sequence[int]] = None,
     batch_size: int = 8,
+    use_amp_mps: bool = True,
 ) -> Tuple[List[str], List[int], float]:
     """
-    Generate CIF strings for a list of prompts using exact left-padded batched KV cache.
-    Every prompt uses its own deterministic torch.Generator so results are invariant to batch_size.
+    Generate CIF strings for a list of prompts using zero-allocation static KV cache
+    and active-batch compaction. Every prompt uses its own deterministic CPU torch.Generator
+    so results are invariant to batch_size.
     Returns (cif_texts, new_token_counts, total_elapsed_seconds).
     """
     model.eval()
     device = next(model.parameters()).device
     block_size = model.config.block_size
+    n_layer = model.config.n_layer
+    n_head = model.config.n_head
+    head_dim = model.config.n_embd // n_head
     newline_id = tokenizer.token_to_id["\n"]
+    amp_enabled = bool(use_amp_mps and device.type == "mps")
+    cache_dtype = torch.float16 if amp_enabled else next(model.parameters()).dtype
 
     encoded_prompts = [tokenizer.encode(tokenizer.tokenize_cif(p)) for p in prompts]
     if seeds is None:
@@ -364,6 +425,17 @@ def generate_cifs_batched(
         chunk_seqs = [encoded_prompts[i] for i in chunk_indices]
         lens = [len(s) for s in chunk_seqs]
         max_p = max(lens)
+        max_steps = min(max_new_tokens, block_size - min(lens))
+        max_kv_len = max_p + max_steps + 1
+
+        k_caches = [
+            torch.empty((B, n_head, max_kv_len, head_dim), dtype=cache_dtype, device=device)
+            for _ in range(n_layer)
+        ]
+        v_caches = [
+            torch.empty((B, n_head, max_kv_len, head_dim), dtype=cache_dtype, device=device)
+            for _ in range(n_layer)
+        ]
 
         # Left-pad prompt tensor
         pf_idx = torch.zeros((B, max_p), dtype=torch.long, device=device)
@@ -375,24 +447,25 @@ def generate_cifs_batched(
 
         pf_pos = (pf_valid.long().cumsum(dim=1) - 1).clamp(min=0)
 
-        if min(lens) == max_p:
-            # No padding needed in this chunk! Fast causal SDPA path
-            pf_mask = None
-            logits, past_kv = _forward_kv_batched(
-                model, pf_idx, pf_pos, attn_mask=None, past_kv=None, is_causal=True
-            )
-            has_pad = False
-        else:
-            causal = torch.tril(torch.ones((max_p, max_p), dtype=torch.bool, device=device))
-            eye = torch.eye(max_p, dtype=torch.bool, device=device).unsqueeze(0)
-            pf_mask = ((causal.unsqueeze(0) & pf_valid.unsqueeze(1)) | eye).unsqueeze(1)
-            logits, past_kv = _forward_kv_batched(
-                model, pf_idx, pf_pos, attn_mask=pf_mask, past_kv=None, is_causal=False
-            )
-            has_pad = True
+        with torch.autocast(device_type="mps", dtype=torch.float16, enabled=amp_enabled):
+            if min(lens) == max_p:
+                logits = _forward_kv_static(
+                    model, pf_idx, pf_pos, k_caches, v_caches, 0, attn_mask=None, is_causal=True
+                )
+                has_pad = False
+            else:
+                causal = torch.tril(torch.ones((max_p, max_p), dtype=torch.bool, device=device))
+                eye = torch.eye(max_p, dtype=torch.bool, device=device).unsqueeze(0)
+                pf_mask = ((causal.unsqueeze(0) & pf_valid.unsqueeze(1)) | eye).unsqueeze(1)
+                logits = _forward_kv_static(
+                    model, pf_idx, pf_pos, k_caches, v_caches, 0, attn_mask=pf_mask, is_causal=False
+                )
+                has_pad = True
 
+        kv_offset = max_p
         kv_valid = pf_valid.clone()
-        cur_pos = torch.tensor(lens, dtype=torch.long, device=device)  # next token position per item
+        cur_pos = torch.tensor(lens, dtype=torch.long, device=device)
+        active_orig = list(chunk_indices)
         gen_lists: List[List[int]] = [list(s) for s in chunk_seqs]
         prev_ids = [s[-1] for s in chunk_seqs]
         finished = [False] * B
@@ -400,64 +473,97 @@ def generate_cifs_batched(
 
         gens = []
         for idx_orig in chunk_indices:
-            g = torch.Generator(device=device)
+            g = torch.Generator(device="cpu")
             g.manual_seed(int(seeds[idx_orig]))
             gens.append(g)
 
-        max_steps = min(max_new_tokens, block_size - min(lens))
         temp = max(float(temperature), 1e-6)
 
         for _ in range(max_steps):
-            step_logits = logits[:, -1, :] / temp
+            step_logits = logits[:, -1, :].float() / temp
             if top_k is not None and top_k > 0:
                 k_eff = min(top_k, step_logits.size(-1))
                 top_vals, _ = torch.topk(step_logits, k_eff, dim=-1)
                 step_logits = step_logits.masked_fill(step_logits < top_vals[:, [-1]], -float("inf"))
-            probs = F.softmax(step_logits, dim=-1)
+            probs_cpu = F.softmax(step_logits, dim=-1).to("cpu")
 
-            next_tokens = torch.zeros((B, 1), dtype=torch.long, device=device)
-            all_done = True
-            for bi in range(B):
+            cur_B = len(active_orig)
+            next_tokens_cpu = torch.zeros((cur_B, 1), dtype=torch.long)
+            n_alive = 0
+            for bi in range(cur_B):
                 if finished[bi]:
-                    next_tokens[bi, 0] = newline_id
+                    next_tokens_cpu[bi, 0] = newline_id
                     continue
                 if len(gen_lists[bi]) >= block_size:
                     finished[bi] = True
-                    next_tokens[bi, 0] = newline_id
+                    next_tokens_cpu[bi, 0] = newline_id
                     continue
-                tok = int(torch.multinomial(probs[bi : bi + 1], num_samples=1, generator=gens[bi]).item())
-                next_tokens[bi, 0] = tok
+                tok = int(torch.multinomial(probs_cpu[bi : bi + 1], num_samples=1, generator=gens[bi]).item())
+                next_tokens_cpu[bi, 0] = tok
                 gen_lists[bi].append(tok)
                 new_counts[bi] += 1
-                if prev_ids[bi] == newline_id and tok == newline_id:
+                if (prev_ids[bi] == newline_id and tok == newline_id) or len(gen_lists[bi]) >= block_size:
                     finished[bi] = True
                 else:
-                    all_done = False
+                    n_alive += 1
                 prev_ids[bi] = tok
-                if len(gen_lists[bi]) >= block_size:
-                    finished[bi] = True
 
-            if all_done or all(finished):
+            if n_alive == 0:
                 break
 
-            # Advance KV cache one token for active batch
+            # Compact finished rows when >= 40% of active batch is finished (big speedup on variable-length CIFs!)
+            if cur_B >= 8 and n_alive <= int(cur_B * 0.6):
+                keep = [bi for bi in range(cur_B) if not finished[bi]]
+                for bi in range(cur_B):
+                    if finished[bi]:
+                        orig_i = active_orig[bi]
+                        out_texts[orig_i] = tokenizer.decode(gen_lists[bi])
+                        out_counts[orig_i] = new_counts[bi]
+                keep_t = torch.tensor(keep, dtype=torch.long, device=device)
+                for li in range(n_layer):
+                    k_caches[li] = k_caches[li].index_select(0, keep_t)
+                    v_caches[li] = v_caches[li].index_select(0, keep_t)
+                cur_pos = cur_pos.index_select(0, keep_t)
+                if has_pad:
+                    kv_valid = kv_valid.index_select(0, keep_t)
+                next_tokens_cpu = next_tokens_cpu[keep]
+                active_orig = [active_orig[bi] for bi in keep]
+                gen_lists = [gen_lists[bi] for bi in keep]
+                prev_ids = [prev_ids[bi] for bi in keep]
+                finished = [False] * len(keep)
+                new_counts = [new_counts[bi] for bi in keep]
+                gens = [gens[bi] for bi in keep]
+                cur_B = len(keep)
+
+            next_tokens = next_tokens_cpu.to(device)
             step_pos = cur_pos.clamp(max=block_size - 1).unsqueeze(1)
             cur_pos = cur_pos + 1
             if has_pad:
                 kv_valid = torch.cat(
-                    [kv_valid, torch.ones((B, 1), dtype=torch.bool, device=device)], dim=1
+                    [kv_valid, torch.ones((cur_B, 1), dtype=torch.bool, device=device)], dim=1
                 )
                 step_mask = kv_valid[:, None, None, :]
             else:
                 step_mask = None
 
-            logits, past_kv = _forward_kv_batched(
-                model, next_tokens, step_pos, attn_mask=step_mask, past_kv=past_kv, is_causal=False
-            )
+            with torch.autocast(device_type="mps", dtype=torch.float16, enabled=amp_enabled):
+                logits = _forward_kv_static(
+                    model,
+                    next_tokens,
+                    step_pos,
+                    k_caches,
+                    v_caches,
+                    kv_offset,
+                    attn_mask=step_mask,
+                    is_causal=False,
+                )
+            kv_offset += 1
 
-        for bi, orig_idx in enumerate(chunk_indices):
+        for bi, orig_idx in enumerate(active_orig):
             out_texts[orig_idx] = tokenizer.decode(gen_lists[bi])
             out_counts[orig_idx] = new_counts[bi]
 
+    if device.type == "mps":
+        torch.mps.synchronize()
     elapsed = time.perf_counter() - t0
     return out_texts, out_counts, elapsed

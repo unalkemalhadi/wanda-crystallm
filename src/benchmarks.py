@@ -16,18 +16,22 @@ from __future__ import annotations
 
 import csv
 import gzip
+import itertools
 import math
+import multiprocessing as mp
 import pickle
 import re
 import tarfile
 import warnings
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import torch
 import torch.nn.functional as F
-from scipy.stats import wasserstein_distance
+from scipy.stats import binomtest, wasserstein_distance
 
 from .calibration import clean_cif_for_tokenization
 from .model_utils import CIFTokenizer, GPT, generate_cifs_batched
@@ -63,13 +67,12 @@ def evaluate_ppl_suite(
         max_seq_len = model.config.block_size
 
     t2i = tokenizer.token_to_id
-    digit_ids = torch.tensor([t2i[str(d)] for d in range(10)], dtype=torch.long, device=device)
-    atom_ids = torch.tensor([t2i[a] for a in tokenizer.atoms() if a in t2i], dtype=torch.long, device=device)
-    kw_ids = torch.tensor([t2i[k] for k in tokenizer.keywords() if k in t2i], dtype=torch.long, device=device)
+    digit_ids = torch.tensor([t2i[str(d)] for d in range(10)], dtype=torch.long)
+    atom_ids = torch.tensor([t2i[a] for a in tokenizer.atoms() if a in t2i], dtype=torch.long)
+    kw_ids = torch.tensor([t2i[k] for k in tokenizer.keywords() if k in t2i], dtype=torch.long)
     sg_ids = torch.tensor(
         [t2i[sg + "_sg"] for sg in tokenizer.space_groups() if (sg + "_sg") in t2i],
         dtype=torch.long,
-        device=device,
     )
 
     sums = {"all": 0.0, "digit": 0.0, "atom": 0.0, "keyword": 0.0, "sg": 0.0}
@@ -103,8 +106,8 @@ def evaluate_ppl_suite(
             logits.view(-1, logits.size(-1))[valid_pos],
             y_flat[valid_pos],
             reduction="none",
-        )
-        y_real = y_flat[valid_pos]
+        ).to("cpu")
+        y_real = y_flat[valid_pos].to("cpu")
 
         sums["all"] += float(tok_loss.sum().item())
         counts["all"] += int(tok_loss.numel())
@@ -296,13 +299,14 @@ def load_test_cifs_for_eval(
                 prompt = cif[m.start() : m.end()]
                 prompt = re.sub(r"^[ \t]+|[ \t]+$", "", prompt, flags=re.MULTILINE)
                 try:
-                    gt_struct, _ = cif_to_expanded_structure(cif)
+                    gt_struct, expanded_cif = cif_to_expanded_structure(cif)
                     if len(gt_struct) <= 120:
                         csp_entries.append(
                             {
                                 "name": stem_name,
                                 "prompt": prompt,
                                 "gt_structure": gt_struct,
+                                "gt_cif": expanded_cif,
                                 "gt_density": float(gt_struct.density),
                                 "gt_formula": gt_struct.composition.reduced_formula,
                             }
@@ -352,6 +356,7 @@ def load_challenge_csp_prompts(
         prompt_text = chosen.read_text(encoding="utf-8", errors="ignore").replace("\r\n", "\n")
 
         gt_struct = None
+        gt_cif = None
         gt_density = None
         gt_formula = None
         cif_files = sorted(child.glob("*.cif"))
@@ -359,11 +364,12 @@ def load_challenge_csp_prompts(
             try:
                 raw_gt = cif_files[0].read_text(encoding="utf-8", errors="ignore")
                 gt_struct = Structure.from_str(raw_gt, fmt="cif")
+                gt_cif = raw_gt
                 gt_density = float(gt_struct.density)
                 gt_formula = gt_struct.composition.reduced_formula
             except Exception:
                 try:
-                    gt_struct, _ = cif_to_expanded_structure(raw_gt)
+                    gt_struct, gt_cif = cif_to_expanded_structure(raw_gt)
                     gt_density = float(gt_struct.density)
                     gt_formula = gt_struct.composition.reduced_formula
                 except Exception:
@@ -374,6 +380,7 @@ def load_challenge_csp_prompts(
                 "name": child.name,
                 "prompt": prompt_text,
                 "gt_structure": gt_struct,
+                "gt_cif": gt_cif,
                 "gt_density": gt_density,
                 "gt_formula": gt_formula,
             }
